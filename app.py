@@ -101,5 +101,5 @@ def classify():
                            Aboard=Aboard, Fatalities=Fatalities, Ground=Ground, Year=Year,
                            cm_b64=cm_b64, roc_b64=roc_b64)
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080, debug=True)
