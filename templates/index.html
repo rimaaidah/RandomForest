@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Klasifikasi Random Forest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="center-container">
+    <div class="form-card">
+        <h1>🛫 Klasifikasi Random Forest</h1>
+        <p>Masukkan data di bawah untuk memprediksi kemungkinan keselamatan penumpang.</p>
+        <form action="/classify" method="POST">
+            <label>Aboard:</label>
+            <input type="number" step="any" name="Aboard" value="{{ sample['Aboard'] }}" required>
+            <label>Fatalities:</label>
+            <input type="number" step="any" name="Fatalities" value="{{ sample['Fatalities'] }}" required>
+            <label>Ground:</label>
+            <input type="number" step="any" name="Ground" value="{{ sample['Ground'] }}" required>
+            <label>Year:</label>
+            <input type="number" step="any" name="Year" value="{{ sample['Year'] }}" required>
+            <button type="submit">🔍 Prediksi Sekarang</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

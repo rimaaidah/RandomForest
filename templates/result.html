@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Klasifikasi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="center-container">
+    <div class="result-card">
+        <h1>🌿 Hasil Klasifikasi</h1>
+
+        <div class="result {{ 'safe' if label == 'SELAMAT' else 'danger' }}">
+            <h3>{{ label }}</h3>
+        </div>
+
+        <p class="explanation">{{ reason }}</p>
+
+        <div class="charts">
+            <div class="chart">
+                <h3>📈 Confusion Matrix</h3>
+                <img src="data:image/png;base64,{{ cm_b64 }}" alt="Confusion Matrix">
+            </div>
+            <div class="chart">
+                <h3>📉 ROC Curve</h3>
+                <img src="data:image/png;base64,{{ roc_b64 }}" alt="ROC Curve">
+            </div>
+        </div>
+
+        <a href="/" class="back">← Kembali ke Form</a>
+    </div>
+</div>
+</body>
+</html>
